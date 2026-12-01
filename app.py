@@ -25,7 +25,7 @@ TEMPERATURE = {
     "k": (lambda x: x - 273.15, lambda c: c + 273.15),
 }
 ALL_UNITS = {**UNITS, "temperature": TEMPERATURE}
-UNIT_TYPE = {u: t for t, units in ALL_UNITS.items() for u in units}
+UNIT_TYPE = {unit: unit_type for unit_type, unit_names in ALL_UNITS.items() for unit in unit_names}
 SUPPORTED = ", ".join(UNIT_TYPE)
 
 
@@ -77,7 +77,7 @@ def convert():
 
 @app.get("/units")
 def units():
-    return jsonify({t: list(u) for t, u in ALL_UNITS.items()})
+    return jsonify({unit_type: list(unit_names) for unit_type, unit_names in ALL_UNITS.items()})
 
 
 @app.after_request
